@@ -1,0 +1,26 @@
+name: Spike Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Start local API
+        working-directory: local-api
+        run: |
+          npm install
+          nohup npm start &
+          sleep 3
+
+      - name: Run k6 spike test
+        run: docker run --rm --network host -v "$PWD:/tests" -w /tests grafana/k6 run src/scenarios/spike.js
