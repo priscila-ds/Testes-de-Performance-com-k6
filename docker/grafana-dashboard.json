@@ -1,0 +1,60 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "k6-performance",
+    "title": "k6 Performance",
+    "tags": ["k6", "performance"],
+    "timezone": "browser",
+    "schemaVersion": 39,
+    "version": 1,
+    "refresh": "5s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Tempo de resposta médio",
+        "type": "timeseries",
+        "datasource": "influxdb",
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": "influxdb",
+            "query": "SELECT mean(\"value\") FROM \"http_req_duration\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 }
+      },
+      {
+        "id": 2,
+        "title": "Requisições por segundo",
+        "type": "timeseries",
+        "datasource": "influxdb",
+        "targets": [
+          {
+            "refId": "B",
+            "datasource": "influxdb",
+            "query": "SELECT count(\"value\") FROM \"http_reqs\" WHERE $timeFilter GROUP BY time($__interval) fill(0)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 }
+      },
+      {
+        "id": 3,
+        "title": "Taxa de falha",
+        "type": "timeseries",
+        "datasource": "influxdb",
+        "targets": [
+          {
+            "refId": "C",
+            "datasource": "influxdb",
+            "query": "SELECT sum(\"value\") FROM \"http_req_failed\" WHERE $timeFilter GROUP BY time($__interval) fill(0)",
+            "rawQuery": true
+          }
+        ],
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 }
+      }
+    ]
+  },
+  "overwrite": true
+}
