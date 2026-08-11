@@ -1,0 +1,17 @@
+name: Smoke Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run k6 smoke test
+        run: docker run --rm -v "$PWD:/tests" -w /tests grafana/k6 run src/scenarios/smoke.js

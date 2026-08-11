@@ -1,0 +1,12 @@
+{
+  "name": "local-api-k6",
+  "version": "1.0.0",
+  "description": "API local para testes de performance com k6",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
